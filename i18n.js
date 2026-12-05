@@ -67,6 +67,10 @@ const I18N = {
     // WhatsApp
     orderGreeting: "¡Hola! Quiero hacer el siguiente pedido:",
     noWhatsapp: "No hay número de WhatsApp configurado.",
+    notePrincipales: "con papas fritas o ensalada",
+    addToOrder: "Agregar al pedido",
+    unitEach: "c/u",
+    menuButton: "Menú",
   },
   en: {
     menu: "MENU",
@@ -128,6 +132,10 @@ const I18N = {
     "DESAYUNOS Y MERIENDAS": "Breakfast & snacks",
     orderGreeting: "Hi! I'd like to place the following order:",
     noWhatsapp: "WhatsApp number is not configured.",
+    notePrincipales: "with fries or salad",
+    addToOrder: "Add to order",
+    unitEach: "each",
+    menuButton: "Menu",
   },
   pt: {
     menu: "CARDÁPIO",
@@ -189,6 +197,10 @@ const I18N = {
     "DESAYUNOS Y MERIENDAS": "Café da manhã e lanches",
     orderGreeting: "Olá! Gostaria de fazer o seguinte pedido:",
     noWhatsapp: "Número do WhatsApp não configurado.",
+    notePrincipales: "com batatas fritas ou salada",
+    addToOrder: "Adicionar ao pedido",
+    unitEach: "un.",
+    menuButton: "Cardápio",
   },
   fr: {
     menu: "MENU",
@@ -250,6 +262,10 @@ const I18N = {
     "DESAYUNOS Y MERIENDAS": "Petit-déjeuner et collations",
     orderGreeting: "Bonjour ! Je voudrais passer la commande suivante :",
     noWhatsapp: "Numéro WhatsApp non configuré.",
+    notePrincipales: "avec frites ou salade",
+    addToOrder: "Ajouter à la commande",
+    unitEach: "l'unité",
+    menuButton: "Menu",
   },
 };
 

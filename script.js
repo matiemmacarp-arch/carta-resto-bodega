@@ -207,7 +207,11 @@
         sectionTitle.className = "section-title";
         sectionTitle.textContent = t(tipo) || tipo;
         const sectionNote =
-          typeof SECTION_NOTES !== "undefined" ? SECTION_NOTES[tipo] : "";
+          tipo === "PRINCIPALES"
+            ? t("notePrincipales")
+            : typeof SECTION_NOTES !== "undefined"
+              ? SECTION_NOTES[tipo]
+              : "";
         if (sectionNote) {
           const noteEl = document.createElement("span");
           noteEl.className = "section-note";
@@ -237,7 +241,7 @@
     if (config.showCart) {
       const addBtn = document.createElement("button");
       addBtn.className = "add-btn";
-      addBtn.setAttribute("aria-label", "Agregar al pedido");
+      addBtn.setAttribute("aria-label", t("addToOrder"));
       addBtn.textContent = "+";
       addBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -255,7 +259,7 @@
     photo.className = "dish-card-photo";
     const img = document.createElement("img");
     img.src = item.img_url;
-    img.alt = item.nombre;
+    img.alt = menuField(item, "nombre");
     img.loading = "lazy";
     img.decoding = "async";
     photo.appendChild(img);
@@ -267,12 +271,13 @@
     if (tags) body.appendChild(tags);
     const name = document.createElement("h3");
     name.className = "dish-card-name";
-    name.textContent = item.nombre;
+    name.textContent = menuField(item, "nombre");
     body.appendChild(name);
-    if (item.descripcion) {
+    const dishDesc = menuField(item, "descripcion");
+    if (dishDesc) {
       const desc = document.createElement("p");
       desc.className = "dish-card-desc";
-      desc.textContent = item.descripcion;
+      desc.textContent = dishDesc;
       body.appendChild(desc);
     }
     const footer = document.createElement("div");
@@ -296,7 +301,7 @@
       photo.className = "item-photo" + (item.tipo === "VINOS" ? " bottle" : "");
       const img = document.createElement("img");
       img.src = photoUrl;
-      img.alt = item.nombre;
+      img.alt = menuField(item, "nombre");
       img.loading = "lazy";
       img.decoding = "async";
       photo.appendChild(img);
@@ -313,7 +318,7 @@
     nameLine.className = "item-name-line";
     const name = document.createElement("div");
     name.className = "item-name";
-    name.textContent = item.nombre;
+    name.textContent = menuField(item, "nombre");
     nameLine.appendChild(name);
     if (award && award.medal) {
       const medal = document.createElement("img");
@@ -325,10 +330,11 @@
     }
     body.appendChild(nameLine);
 
-    if (item.descripcion) {
+    const itemDesc = menuField(item, "descripcion");
+    if (itemDesc) {
       const desc = document.createElement("div");
       desc.className = "item-desc";
-      desc.textContent = item.descripcion;
+      desc.textContent = itemDesc;
       body.appendChild(desc);
     }
 
@@ -400,6 +406,14 @@
     }
   }
 
+  function cartName(item) {
+    const source =
+      typeof MENU_DATA !== "undefined"
+        ? MENU_DATA.find((row) => String(row.id) === String(item.id))
+        : null;
+    return menuField(source || item, "nombre") || item.nombre || "";
+  }
+
   function renderCartItems() {
     const container = document.getElementById("cart-items");
     const totalEl = document.getElementById("cart-total");
@@ -420,8 +434,8 @@
       row.className = "cart-item";
       row.innerHTML = `
         <div class="cart-item-info">
-          <div class="cart-item-name">${item.nombre}</div>
-          <div class="cart-item-price">${formatPrice(item.precio)} c/u</div>
+          <div class="cart-item-name">${cartName(item)}</div>
+          <div class="cart-item-price">${formatPrice(item.precio)} ${t("unitEach")}</div>
         </div>
         <div class="cart-item-qty">
           <button class="qty-btn" data-action="minus" data-id="${item.id}">−</button>
@@ -465,7 +479,7 @@
 
     let message = t("orderGreeting") + "%0A%0A";
     items.forEach((item) => {
-      message += `• ${item.qty}x ${item.nombre} — ${formatPrice(item.precio * item.qty)}%0A`;
+      message += `• ${item.qty}x ${cartName(item)} — ${formatPrice(item.precio * item.qty)}%0A`;
     });
     message += `%0A*${t("total")}: ${formatPrice(getCartTotal())}*`;
 
@@ -524,6 +538,8 @@
     applyStaticI18n();
     renderMenu();
     updateCartUI();
+    const modal = document.getElementById("cart-modal");
+    if (modal && !modal.classList.contains("hidden")) renderCartItems();
   }
 
   // ===== Init =====
