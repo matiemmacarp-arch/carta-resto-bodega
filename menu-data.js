@@ -29,27 +29,27 @@ const SHOW_CART   = true;   // false = oculta el botón de pedido / carrito
 const MENU_DATA = [
   // ========== COMIDAS ==========
   // ENTRADAS
-  { id: 363, nombre: "Vitel toné", precio: 25000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 381, nombre: "Dupla de langostinos rebozados", precio: 37000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "assets/plato-langostinos.webp", hidden: 0, parent_group: "comidas" },
-  { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "assets/plato-rabas.webp", hidden: 0, parent_group: "comidas" },
-  { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 363, nombre: "Vitel toné", precio: 25000, descripcion: "", tipo: "ENTRADAS", img_url: "assets/platos/363-vitel-tone.webp", hidden: 0, parent_group: "comidas" },
+  { id: 381, nombre: "Dupla de langostinos rebozados", precio: 37000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "assets/platos/381-langostinos.webp", hidden: 0, parent_group: "comidas" },
+  { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "assets/platos/380-rabas.webp", hidden: 0, parent_group: "comidas" },
+  { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "assets/platos/364-lengua-a-la-vinagreta.webp", hidden: 0, parent_group: "comidas" },
 
   // ENSALADAS
-  { id: 401, nombre: "César", precio: 25000, descripcion: "Lechuga, pollo, croutons, parmesano", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 404, nombre: "Gohan", precio: 35000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-gohan.webp", hidden: 0, parent_group: "comidas" },
-  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-peras.webp", hidden: 0, parent_group: "comidas" },
+  { id: 401, nombre: "César", precio: 25000, descripcion: "Lechuga, pollo, croutons, parmesano", tipo: "ENSALADAS", img_url: "assets/platos/401-cesar.webp", hidden: 0, parent_group: "comidas" },
+  { id: 404, nombre: "Gohan", precio: 35000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/platos/404-gohan.webp", hidden: 0, parent_group: "comidas" },
+  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/platos/405-peras-queso-azul.webp", hidden: 0, parent_group: "comidas" },
 
   // PRINCIPALES (con papas fritas o ensalada)
-  { id: 421, nombre: "Ojo de bife", precio: 44500, descripcion: "A punto, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 436, nombre: "Arrollado de pollo", precio: 25000, descripcion: "", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 437, nombre: "Arrollado de carne", precio: 35000, descripcion: "", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 425, nombre: "Trucha", precio: 45000, descripcion: "Al limón o manteca", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 438, nombre: "Milanesa", precio: 30000, descripcion: "", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 439, nombre: "Lomo completo", precio: 44000, descripcion: "", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 421, nombre: "Ojo de bife", precio: 44500, descripcion: "A punto, con guarnición", tipo: "PRINCIPALES", img_url: "assets/platos/421-ojo-de-bife.webp", hidden: 0, parent_group: "comidas" },
+  { id: 436, nombre: "Arrollado de pollo", precio: 25000, descripcion: "", tipo: "PRINCIPALES", img_url: "assets/platos/436-arrollado-de-pollo.webp", hidden: 0, parent_group: "comidas" },
+  { id: 437, nombre: "Arrollado de carne", precio: 35000, descripcion: "", tipo: "PRINCIPALES", img_url: "assets/platos/437-arrollado-de-carne.webp", hidden: 0, parent_group: "comidas" },
+  { id: 425, nombre: "Trucha", precio: 45000, descripcion: "Al limón o manteca", tipo: "PRINCIPALES", img_url: "assets/platos/425-trucha.webp", hidden: 0, parent_group: "comidas" },
+  { id: 438, nombre: "Milanesa", precio: 30000, descripcion: "", tipo: "PRINCIPALES", img_url: "assets/platos/438-milanesa.webp", hidden: 0, parent_group: "comidas" },
+  { id: 439, nombre: "Lomo completo", precio: 44000, descripcion: "", tipo: "PRINCIPALES", img_url: "assets/platos/439-lomo-completo.webp", hidden: 0, parent_group: "comidas" },
 
   // POSTRES
-  { id: 467, nombre: "Cheesecake", precio: 13000, descripcion: "", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 461, nombre: "Flan (porción grande para compartir)", precio: 18000, descripcion: "Con dulce de leche o crema", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas", tags: ["para-compartir"] },
+  { id: 467, nombre: "Cheesecake", precio: 13000, descripcion: "", tipo: "POSTRES", img_url: "assets/platos/467-cheesecake.webp", hidden: 0, parent_group: "comidas" },
+  { id: 461, nombre: "Flan (porción grande para compartir)", precio: 18000, descripcion: "Con dulce de leche o crema", tipo: "POSTRES", img_url: "assets/platos/461-flan.webp", hidden: 0, parent_group: "comidas", tags: ["para-compartir"] },
 
   // ========== BEBIDAS ==========
   // VINOS
@@ -104,12 +104,12 @@ const MENU_DATA = [
   { id: 554, nombre: "Capuchino", precio: 3500, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
   { id: 555, nombre: "Submarino", precio: 4000, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
   { id: 556, nombre: "Té / Infusión", precio: 2500, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
-  { id: 557, nombre: "Medialunas (2 u)", precio: 3500, descripcion: "De grasa o manteca", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
-  { id: 558, nombre: "Tostado jamón y queso", precio: 5500, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
-  { id: 559, nombre: "Tostadas con mermelada", precio: 4000, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
-  { id: 560, nombre: "Yogur con granola", precio: 5000, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
-  { id: 561, nombre: "Tortilla de huevo", precio: 6000, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
-  { id: 562, nombre: "Jugo de naranja + medialunas", precio: 6500, descripcion: "Combo desayuno", tipo: "DESAYUNOS Y MERIENDAS", img_url: "", hidden: 0, parent_group: "cafeteria" },
+  { id: 557, nombre: "Medialunas (2 u)", precio: 3500, descripcion: "De grasa o manteca", tipo: "DESAYUNOS Y MERIENDAS", img_url: "assets/platos/557-medialunas.webp", hidden: 0, parent_group: "cafeteria" },
+  { id: 558, nombre: "Tostado jamón y queso", precio: 5500, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "assets/platos/558-tostado-jamon-y-queso.webp", hidden: 0, parent_group: "cafeteria" },
+  { id: 559, nombre: "Tostadas con mermelada", precio: 4000, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "assets/platos/559-tostadas-con-mermelada.webp", hidden: 0, parent_group: "cafeteria" },
+  { id: 560, nombre: "Yogur con granola", precio: 5000, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "assets/platos/560-yogur-con-granola.webp", hidden: 0, parent_group: "cafeteria" },
+  { id: 561, nombre: "Tortilla de huevo", precio: 6000, descripcion: "", tipo: "DESAYUNOS Y MERIENDAS", img_url: "assets/platos/561-tortilla-de-huevo.webp", hidden: 0, parent_group: "cafeteria" },
+  { id: 562, nombre: "Jugo de naranja + medialunas", precio: 6500, descripcion: "Combo desayuno", tipo: "DESAYUNOS Y MERIENDAS", img_url: "assets/platos/562-jugo-de-naranja-medialunas.webp", hidden: 0, parent_group: "cafeteria" },
 ];
 
 // Aclaración visible junto al título de la sección (no es la descripción de un plato).
