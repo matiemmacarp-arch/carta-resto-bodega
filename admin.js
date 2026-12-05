@@ -77,6 +77,7 @@
     document.getElementById("admin-panel").classList.remove("hidden");
     renderItems();
     loadSettingsUI();
+    window.scrollTo(0, 0);
   }
 
   function toast(msg, isError) {

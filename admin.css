@@ -2,6 +2,7 @@
 .admin-body {
   background: #0f0f0f;
   min-height: 100vh;
+  padding-top: 0;
 }
 
 /* Login */
@@ -58,6 +59,7 @@
   color: var(--text-muted);
 }
 .back-link:hover { color: var(--accent); }
+.login-screen.hidden { display: none; }
 
 /* Panel */
 .admin-panel { min-height: 100vh; }
