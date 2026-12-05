@@ -2,81 +2,176 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Resto de la Bodega · Carta Digital</title>
-  <meta name="description" content="Carta digital de Resto de la Bodega - Cutral Co">
-  <meta property="og:title" content="Resto de la Bodega · Carta Digital">
-  <meta property="og:description" content="Menú digital actualizado">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restó de la Bodega · Carta</title>
+  <meta name="description" content="Carta del Restó de la Bodega, en la bodega de Cutral Co. Cocina al fuego, parrilla y vinos premiados.">
+  <meta name="theme-color" content="#FEF1E4">
+  <meta property="og:title" content="Restó de la Bodega · Carta">
+  <meta property="og:description" content="Cocina al fuego, parrilla y vino. Cutral Co, Neuquén.">
   <meta property="og:type" content="website">
-  
-  <!-- Fonts -->
+  <meta property="og:image" content="assets/og.jpg">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Loader -->
+  <a class="skip" href="#menu" data-i18n="viewMenu">Ver carta</a>
+
   <div id="loader">
     <div class="loader-content">
-      <div class="loader-logo">🍷</div>
-      <div class="loader-text">Resto de la Bodega</div>
+      <img class="loader-logo" src="assets/logo-apilado-480.webp" alt="" width="480" height="457">
       <div class="progress-bar"><div class="progress"></div></div>
     </div>
   </div>
 
-  <!-- Language switcher -->
-  <div class="lang-switcher" id="lang-switcher">
-    <button class="lang-btn active" data-lang="es" title="Español">ES</button>
-    <button class="lang-btn" data-lang="en" title="English">EN</button>
-    <button class="lang-btn" data-lang="pt" title="Português">PT</button>
-    <button class="lang-btn" data-lang="fr" title="Français">FR</button>
-  </div>
-
-  <!-- Navbar -->
   <nav class="navbar" id="navbar">
-    <div class="navbar-brand">
-      <span class="brand-icon">🍷</span>
-      <span class="brand-text" data-i18n="menu">MENÚ</span>
-    </div>
-    <button class="hamburger" id="hamburger" aria-label="Menú">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="navbar-links" id="navbar-links">
-      <!-- Se llena dinámicamente -->
+    <a class="navbar-brand" href="#inicio">
+      <img
+        src="assets/logo-horizontal-480.webp"
+        srcset="assets/logo-horizontal-480.webp 480w, assets/logo-horizontal-960.webp 960w"
+        sizes="140px"
+        alt="Restó de la Bodega"
+        width="480"
+        height="162"
+      >
+    </a>
+    <div class="navbar-links" id="navbar-links"></div>
+    <div class="navbar-end">
+      <div class="lang-switcher" id="lang-switcher">
+        <button class="lang-btn active" data-lang="es" title="Español">ES</button>
+        <button class="lang-btn" data-lang="en" title="English">EN</button>
+        <button class="lang-btn" data-lang="pt" title="Português">PT</button>
+        <button class="lang-btn" data-lang="fr" title="Français">FR</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="hero-content">
-      <div class="hero-logo">🍷</div>
-      <h1>Resto de la Bodega</h1>
-      <p class="hero-subtitle">Cutral Co · Neuquén</p>
+  <header class="hero" id="inicio">
+    <div class="hero-bg" role="img" data-i18n-alt="heroAlt" aria-label="El fogón y el cartel de Bodega Cutral Co al atardecer"></div>
+    <div class="hero-sheet">
+      <img
+        class="hero-logo"
+        src="assets/logo-apilado-480.webp"
+        srcset="assets/logo-apilado-480.webp 480w, assets/logo-apilado-840.webp 840w"
+        sizes="240px"
+        alt="Restó de la Bodega"
+        width="480"
+        height="457"
+      >
+      <p class="tagline" data-i18n="tagline">Cocina al fuego · parrilla · vino</p>
+
+      <div class="seal-block">
+        <div class="seal-copy">
+          <div class="seal-plaque">
+            <img class="seal-mark" src="assets/sello-gastronomia.webp" alt="" width="539" height="560">
+          </div>
+          <p class="seal-title" data-i18n="sealTitle">Sello de la Gastronomía Neuquina</p>
+          <p class="seal-sub" data-i18n="sealSub">Primer restaurante de Cutral Co en recibirlo</p>
+        </div>
+      </div>
+
       <div class="hero-links">
-        <a href="https://maps.app.goo.gl/AVd42CywWp3gdc6X7" target="_blank" rel="noopener" class="hero-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <a class="hero-btn" href="#premiados">
+          <span data-i18n="awardedTitle">Vinos premiados</span>
+        </a>
+        <a class="hero-btn hero-btn-solid" href="#menu">
+          <span data-i18n="viewMenu">Ver carta</span>
+        </a>
+      </div>
+      <div class="hero-links hero-links-quiet">
+        <a href="https://maps.app.goo.gl/AVd42CywWp3gdc6X7" target="_blank" rel="noopener" class="text-link">
           <span data-i18n="howToGet">Cómo llegar</span>
         </a>
-        <a href="https://www.instagram.com/restodelabodega" target="_blank" rel="noopener" class="hero-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        <a href="https://www.instagram.com/restodelabodega" target="_blank" rel="noopener" class="text-link">
           <span data-i18n="instagram">Instagram</span>
         </a>
       </div>
     </div>
-    <div class="scroll-hint" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
-      <span data-i18n="viewMenu">Ver carta</span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-    </div>
   </header>
 
-  <!-- Menu container -->
-  <main id="menu" class="menu-container">
-    <!-- Se renderiza dinámicamente -->
-  </main>
+  <section id="premiados" class="band">
+    <div class="band-inner">
+      <h2 data-i18n="awardedTitle">Vinos premiados</h2>
+      <p class="lede" data-i18n="awardedLead">Dos vinos de la Bodega Municipal de Cutral Co volvieron con medalla este año.</p>
+      <div class="award-list">
+        <article class="award" data-award="508">
+          <img src="assets/vino-gran-corte.webp" alt="Gran Corte Reserva 2023, Bodega Cutral Co" width="800" height="533" loading="lazy" decoding="async">
+          <div class="award-body">
+            <h3>Gran Corte Reserva 2023</h3>
+            <p class="award-house">Bodega Municipal Cutral Co</p>
+            <p class="award-line">
+              <svg class="medal" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#F3E2B8" stroke="#8A6A2F" stroke-width="1.2"/><path d="M12 6.2l1.15 2.5 2.7.3-2 1.85.55 2.7L12 12.3 9.6 13.55l.55-2.7-2-1.85 2.7-.3z" fill="#A53E4C"/></svg>
+              <span data-i18n="awardGuarda">Medalla Gran Oro · Concurso Nacional Guarda14 2026</span>
+            </p>
+            <a class="award-carta" href="#item-508"><span data-i18n="onTheMenu">En la carta</span> · Gran Corte R</a>
+          </div>
+        </article>
+        <article class="award" data-award="gilbert">
+          <img src="assets/vino-cabernet-franc.webp" alt="Cutral Co Reserva Cabernet Franc 2023" width="800" height="533" loading="lazy" decoding="async">
+          <div class="award-body">
+            <h3>Cutral Co Reserva Cabernet Franc 2023</h3>
+            <p class="award-house">Bodega Municipal Cutral Co</p>
+            <p class="award-line">
+              <svg class="medal" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#F3E2B8" stroke="#8A6A2F" stroke-width="1.2"/><path d="M12 6.2l1.15 2.5 2.7.3-2 1.85.55 2.7L12 12.3 9.6 13.55l.55-2.7-2-1.85 2.7-.3z" fill="#A53E4C"/></svg>
+              <span data-i18n="awardGilbert">92 pts · Doble Oro · Gilbert &amp; Gaillard International Challenge 2026</span>
+            </p>
+            <p class="award-note" data-i18n="bodegaWine">Vino de la bodega</p>
+            <a class="award-carta" href="#menu" hidden><span data-i18n="onTheMenu">En la carta</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <!-- Floating cart button -->
+  <section id="platos" class="band band-tight" hidden>
+    <div class="band-inner">
+      <h2 data-i18n="featuredTitle">En la mesa</h2>
+      <div class="dish-grid" id="dish-grid"></div>
+    </div>
+  </section>
+
+  <main id="menu" class="menu-container"></main>
+
+  <section id="lugar" class="band">
+    <div class="band-inner">
+      <h2 data-i18n="lugarTitle">El lugar</h2>
+      <div class="lugar-row">
+        <figure>
+          <img src="assets/lugar-asado.webp" alt="Asado a la cruz, con la viña atrás" data-i18n-alt="capAsadoAlt" width="720" height="960" loading="lazy" decoding="async">
+          <figcaption data-i18n="capAsado">El asado, con la viña atrás</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lugar-atardecer.webp" alt="Mesas del Restó al atardecer" data-i18n-alt="capAtardecerAlt" width="960" height="640" loading="lazy" decoding="async">
+          <figcaption data-i18n="capAtardecer">Las mesas al atardecer</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lugar-brindis.webp" alt="Brindis en la viña" data-i18n-alt="capBrindisAlt" width="720" height="919" loading="lazy" decoding="async">
+          <figcaption data-i18n="capBrindis">El brindis en la viña</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lugar-noche.webp" alt="Terraza del Restó de noche" data-i18n-alt="capNocheAlt" width="720" height="960" loading="lazy" decoding="async">
+          <figcaption data-i18n="capNoche">La terraza, de noche</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lugar-interior.webp" alt="Salón del Restó" data-i18n-alt="capInteriorAlt" width="720" height="960" loading="lazy" decoding="async">
+          <figcaption data-i18n="capInterior">El salón</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lugar-fachada.webp" alt="Fachada del Restó de noche" data-i18n-alt="capFachadaAlt" width="720" height="960" loading="lazy" decoding="async">
+          <figcaption data-i18n="capFachada">La casa, de noche</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <button id="cart-button" class="floating-cart" aria-label="Ver pedido">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <circle cx="9" cy="21" r="1"></circle>
@@ -87,16 +182,14 @@
     <span id="cart-count" class="cart-count hidden">0</span>
   </button>
 
-  <!-- Scroll buttons -->
   <button id="scroll-top" class="scroll-btn top" aria-label="Subir">↑</button>
   <button id="scroll-bottom" class="scroll-btn bottom" aria-label="Bajar">↓</button>
 
-  <!-- Cart modal -->
   <div id="cart-modal" class="modal hidden">
     <div class="modal-content cart-modal-content">
       <div class="modal-header">
         <h2 data-i18n="yourOrder">Tu pedido</h2>
-        <button class="modal-close" id="close-cart">&times;</button>
+        <button class="modal-close" id="close-cart" aria-label="Cerrar">&times;</button>
       </div>
       <div id="cart-items" class="cart-items"></div>
       <div class="cart-footer">
@@ -113,17 +206,25 @@
     </div>
   </div>
 
-  <!-- Admin login (simple) -->
   <div id="admin-bar" class="admin-bar hidden">
     <span>Modo administrador</span>
     <button id="logout-btn" class="btn-sm">Salir</button>
   </div>
 
-  <!-- Footer -->
   <footer class="footer">
+    <img
+      class="footer-logo"
+      src="assets/logo-horizontal-480.webp"
+      srcset="assets/logo-horizontal-480.webp 480w, assets/logo-horizontal-960.webp 960w"
+      sizes="200px"
+      alt="Restó de la Bodega"
+      width="480"
+      height="162"
+    >
+    <p class="tagline" data-i18n="tagline">Cocina al fuego · parrilla · vino</p>
     <p class="footer-phrase" data-i18n="footerPhrase">Carta digital propia · Sin intermediarios</p>
-    <p class="footer-copy">© 2026 Resto de la Bodega · Cutral Co</p>
-    <p class="footer-admin"><a href="admin.html" style="color:var(--text-muted);font-size:0.7rem;opacity:0.5;">Admin</a></p>
+    <p class="footer-copy">© 2026 Restó de la Bodega · Cutral Co</p>
+    <p class="footer-admin"><a href="admin.html">Admin</a></p>
   </footer>
 
   <script src="menu-data.js"></script>

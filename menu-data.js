@@ -16,8 +16,9 @@
  * - descripcion: texto opcional
  * - tipo: nombre de la sección (ENTRADAS, PRINCIPALES, etc.)
  * - parent_group: "comidas" | "bebidas" | "cafeteria"
- * - img_url: URL de la foto (dejar "" por ahora)
+ * - img_url: foto optimizada en assets/ ("" si no hay)
  * - hidden: 0 = visible, 1 = oculto
+ * - tags: etiquetas opcionales ("para-compartir", "recomendado")
  */
 
 // ▼▼▼ CONFIGURACIÓN ▼▼▼
@@ -29,14 +30,14 @@ const MENU_DATA = [
   // ========== COMIDAS ==========
   // ENTRADAS
   { id: 363, nombre: "Vitel toné", precio: 25000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 381, nombre: "Dupla de langostinos rebozados", precio: 37000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 381, nombre: "Dupla de langostinos rebozados", precio: 37000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "assets/plato-langostinos.webp", hidden: 0, parent_group: "comidas" },
+  { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "assets/plato-rabas.webp", hidden: 0, parent_group: "comidas" },
   { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // ENSALADAS
   { id: 401, nombre: "César", precio: 25000, descripcion: "Lechuga, pollo, croutons, parmesano", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 404, nombre: "Gohan", precio: 35000, descripcion: "", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 404, nombre: "Gohan", precio: 35000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-gohan.webp", hidden: 0, parent_group: "comidas" },
+  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-peras.webp", hidden: 0, parent_group: "comidas" },
 
   // PRINCIPALES (con papas fritas o ensalada)
   { id: 421, nombre: "Ojo de bife", precio: 44500, descripcion: "A punto, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
@@ -48,18 +49,18 @@ const MENU_DATA = [
 
   // POSTRES
   { id: 467, nombre: "Cheesecake", precio: 13000, descripcion: "", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 461, nombre: "Flan (porción grande para compartir)", precio: 18000, descripcion: "Con dulce de leche o crema", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 461, nombre: "Flan (porción grande para compartir)", precio: 18000, descripcion: "Con dulce de leche o crema", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas", tags: ["para-compartir"] },
 
   // ========== BEBIDAS ==========
   // VINOS
-  { id: 382, nombre: "Pueblada Syrah", precio: 23000, descripcion: "60% Malbec 40% Syrah", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
-  { id: 384, nombre: "Malbec Reserva", precio: 35000, descripcion: "", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
+  { id: 382, nombre: "Pueblada Syrah", precio: 23000, descripcion: "60% Malbec 40% Syrah", tipo: "VINOS", img_url: "assets/vino-pueblada-syrah.webp", hidden: 0, parent_group: "bebidas" },
+  { id: 384, nombre: "Malbec Reserva", precio: 35000, descripcion: "", tipo: "VINOS", img_url: "assets/vino-malbec-reserva.webp", hidden: 0, parent_group: "bebidas" },
   { id: 507, nombre: "Pueblada Malbec", precio: 23000, descripcion: "", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
-  { id: 508, nombre: "Gran Corte R", precio: 42000, descripcion: "", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
+  { id: 508, nombre: "Gran Corte R", precio: 42000, descripcion: "", tipo: "VINOS", img_url: "assets/vino-gran-corte.webp", hidden: 0, parent_group: "bebidas" },
   { id: 501, nombre: "Malbec State", precio: 15800, descripcion: "", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
-  { id: 502, nombre: "Chardonnay", precio: 18000, descripcion: "", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
-  { id: 503, nombre: "Sauvignon Blanc", precio: 18000, descripcion: "", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
-  { id: 504, nombre: "Pueblada Rosé", precio: 23000, descripcion: "Cabernet Franc", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
+  { id: 502, nombre: "Chardonnay", precio: 18000, descripcion: "", tipo: "VINOS", img_url: "assets/vino-chardonnay.webp", hidden: 0, parent_group: "bebidas" },
+  { id: 503, nombre: "Sauvignon Blanc", precio: 18000, descripcion: "", tipo: "VINOS", img_url: "assets/vino-sauvignon.webp", hidden: 0, parent_group: "bebidas" },
+  { id: 504, nombre: "Pueblada Rosé", precio: 23000, descripcion: "Cabernet Franc", tipo: "VINOS", img_url: "assets/vino-rose.webp", hidden: 0, parent_group: "bebidas" },
   { id: 505, nombre: "Vino de la casa (copa)", precio: 4500, descripcion: "", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
   { id: 506, nombre: "Vino de la casa (botella)", precio: 14000, descripcion: "", tipo: "VINOS", img_url: "", hidden: 0, parent_group: "bebidas" },
 
@@ -114,6 +115,27 @@ const MENU_DATA = [
 // Aclaración visible junto al título de la sección (no es la descripción de un plato).
 const SECTION_NOTES = {
   PRINCIPALES: "con papas fritas o ensalada",
+};
+
+// Premios de la bodega. No agregan platos ni cambian precios.
+// menuId enlaza la medalla en la carta. match solo reconoce un Cabernet Franc Reserva si ya existe.
+const WINE_AWARDS = [
+  {
+    id: "guarda14",
+    menuId: 508,
+    lineKey: "awardGuarda",
+  },
+  {
+    id: "gilbert",
+    match: "cabernet-franc-reserva",
+    lineKey: "awardGilbert",
+    image: "assets/vino-cabernet-franc.webp",
+  },
+];
+
+const TAG_KEYS = {
+  "para-compartir": "tagShare",
+  recomendado: "tagRecommended",
 };
 
 const PARENT_GROUPS = [
