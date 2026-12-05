@@ -30,14 +30,14 @@ const MENU_DATA = [
   // ========== COMIDAS ==========
   // ENTRADAS
   { id: 363, nombre: "Vitel toné", precio: 25000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 381, nombre: "Dupla de langostinos rebozados", precio: 37000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "assets/plato-langostinos.webp", hidden: 0, parent_group: "comidas" },
-  { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "assets/plato-rabas.webp", hidden: 0, parent_group: "comidas" },
+  { id: 381, nombre: "Dupla de langostinos rebozados", precio: 37000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // ENSALADAS
   { id: 401, nombre: "César", precio: 25000, descripcion: "Lechuga, pollo, croutons, parmesano", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 404, nombre: "Gohan", precio: 35000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-gohan.webp", hidden: 0, parent_group: "comidas" },
-  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-peras.webp", hidden: 0, parent_group: "comidas" },
+  { id: 404, nombre: "Gohan", precio: 35000, descripcion: "", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // PRINCIPALES (con papas fritas o ensalada)
   { id: 421, nombre: "Ojo de bife", precio: 44500, descripcion: "A punto, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
