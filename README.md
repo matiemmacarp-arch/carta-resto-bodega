@@ -132,9 +132,9 @@ Si tenés un dominio (ej: `restodelabodega.com.ar`):
 | Agregar plato nuevo permanente | Editar `menu-data.js` y volver a publicar |
 | Cambiar WhatsApp              | Admin → Configuración |
 | Subir fotos                   | Carpeta `fotos/` + poner ruta en `img_url` |
-| Cambiar la contraseña del panel | En `admin.js`, sin escribirla en este README |
+| Cambiar la contraseña del panel | Variable `ADMIN_PASSWORD` en el proyecto de Vercel. No la escribas en el repo. |
 
-**Importante:** hoy el panel guarda precios y platos ocultos solo en el navegador donde los hacés. Los clientes no los ven. Para que valgan en todos los teléfonos hace falta un servidor. Los proyectos de Supabase de esta cuenta responden 402 (cuota de egreso del plan gratis agotada) y no hay Blob ni Edge Config en Vercel. Hasta restablecer esa cuota, o definir `ADMIN_PASSWORD` en el proyecto de Vercel y un almacén, la carta pública sale de `menu-data.js`.
+Ocultar un plato o cambiar un precio en el panel se guarda en Vercel Blob y lo leen todos los clientes. La copia de GitHub Pages no puede ejecutar funciones: pide esos datos a `https://carta-resto-bodega.vercel.app/api/menu-overrides`.
 
 ---
 
@@ -148,6 +148,8 @@ resto-menu/
 ├── admin.css
 ├── script.js
 ├── admin.js
+├── carta-sync.js   ← Lee los ajustes compartidos
+├── api/menu-overrides.js
 ├── menu-data.js    ← Datos base del menú
 └── README.md
 ```

@@ -6,15 +6,21 @@
 (function () {
   "use strict";
 
-  // ===== Overrides del panel admin (este navegador) =====
-  const OVERRIDES_KEY = "bodega_menu_overrides";
+  // ===== Ajustes compartidos (API) + config de este navegador =====
   const CONFIG_KEY = "bodega_config";
+  let remoteOverrides = {};
 
-  function loadOverrides() {
+  async function loadRemoteOverrides() {
+    remoteOverrides = {};
+    if (typeof cartaFetchOverrides !== "function") return;
     try {
-      return JSON.parse(localStorage.getItem(OVERRIDES_KEY) || "{}");
+      const data = await Promise.race([
+        cartaFetchOverrides(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 4000)),
+      ]);
+      remoteOverrides = data || {};
     } catch {
-      return {};
+      remoteOverrides = {};
     }
   }
 
@@ -30,17 +36,15 @@
     };
   }
 
-  const overrides = loadOverrides();
   const config = loadConfig();
 
-  // Menú efectivo = datos base + cambios de este navegador
   function getEffectiveMenu() {
     return MENU_DATA.map((item) => {
-      const ov = overrides[item.id] || overrides[String(item.id)] || {};
+      const ov = remoteOverrides[String(item.id)] || {};
       return {
         ...item,
-        precio: ov.precio != null ? ov.precio : item.precio,
-        hidden: ov.hidden != null ? ov.hidden : item.hidden,
+        precio: ov.precio != null ? Number(ov.precio) : item.precio,
+        hidden: ov.hidden != null ? Number(ov.hidden) : item.hidden,
       };
     });
   }
@@ -363,21 +367,18 @@
   }
 
   // ===== Init =====
-  function init() {
+  async function init() {
     applyStaticI18n();
+    await loadRemoteOverrides();
     renderMenu();
     updateCartUI();
 
-    // Ocultar carrito si está desactivado (desde admin o config)
     if (!config.showCart) {
       const cartBtn = document.getElementById("cart-button");
       if (cartBtn) cartBtn.style.display = "none";
     }
 
-    // Loader
-    setTimeout(() => {
-      document.getElementById("loader").classList.add("hidden");
-    }, 800);
+    document.getElementById("loader").classList.add("hidden");
 
     // Idioma
     document.querySelectorAll(".lang-btn").forEach((btn) => {
