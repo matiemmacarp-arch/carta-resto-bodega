@@ -67,6 +67,90 @@
     return Object.values(cart).reduce((sum, item) => sum + item.precio * item.qty, 0);
   }
 
+  function fold(value) {
+    return (value || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function isCabernetFrancReserva(item) {
+    if (!item || item.tipo !== "VINOS") return false;
+    const blob = fold(item.nombre + " " + (item.descripcion || ""));
+    return /cabernet\s*franc/.test(blob) && /\breserva\b/.test(blob);
+  }
+
+  function awardForItem(item) {
+    if (typeof WINE_AWARDS === "undefined") return null;
+    return (
+      WINE_AWARDS.find((award) => {
+        if (award.menuId && String(award.menuId) === String(item.id)) return true;
+        if (award.match === "cabernet-franc-reserva" && isCabernetFrancReserva(item)) return true;
+        return false;
+      }) || null
+    );
+  }
+
+  function medalIcon() {
+    const wrap = document.createElement("span");
+    wrap.className = "medal";
+    wrap.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><circle cx="12" cy="12" r="10" fill="#F3E2B8" stroke="#8A6A2F" stroke-width="1.2"/><path d="M12 6.2l1.15 2.5 2.7.3-2 1.85.55 2.7L12 12.3 9.6 13.55l.55-2.7-2-1.85 2.7-.3z" fill="#A53E4C"/></svg>';
+    return wrap;
+  }
+
+  function renderTags(tags) {
+    if (!tags || !tags.length) return null;
+    const wrap = document.createElement("div");
+    wrap.className = "item-tags";
+    tags.forEach((key) => {
+      const labelKey = (typeof TAG_KEYS !== "undefined" && TAG_KEYS[key]) || "";
+      const span = document.createElement("span");
+      span.className = "item-tag";
+      span.textContent = labelKey ? t(labelKey) : key;
+      wrap.appendChild(span);
+    });
+    return wrap;
+  }
+
+  function closeNav() {
+    document.getElementById("navbar-links").classList.remove("open");
+  }
+
+  function renderFeatured(menu) {
+    const section = document.getElementById("platos");
+    const grid = document.getElementById("dish-grid");
+    if (!section || !grid) return;
+    const dishes = menu.filter(
+      (item) => item.parent_group === "comidas" && item.hidden === 0 && item.img_url
+    );
+    grid.innerHTML = "";
+    if (!dishes.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    dishes.forEach((item) => grid.appendChild(createDishCard(item)));
+  }
+
+  function syncAwards(menu) {
+    const granLink = document.querySelector('.award[data-award="508"] .award-carta');
+    const gran = menu.find((item) => String(item.id) === "508");
+    if (granLink) granLink.hidden = !gran || gran.hidden !== 0;
+
+    const match = menu.find((item) => isCabernetFrancReserva(item) && item.hidden === 0);
+    const note = document.querySelector('.award[data-award="gilbert"] .award-note');
+    const link = document.querySelector('.award[data-award="gilbert"] .award-carta');
+    if (match && link) {
+      link.hidden = false;
+      link.href = "#item-" + match.id;
+      if (note) note.hidden = true;
+    } else {
+      if (link) link.hidden = true;
+      if (note) note.hidden = false;
+    }
+  }
+
   // ===== Render del menú =====
   function renderMenu() {
     const container = document.getElementById("menu");
@@ -75,6 +159,14 @@
     navLinks.innerHTML = "";
 
     const effectiveMenu = getEffectiveMenu();
+    renderFeatured(effectiveMenu);
+    syncAwards(effectiveMenu);
+
+    const premios = document.createElement("a");
+    premios.href = "#premiados";
+    premios.textContent = t("awardedTitle");
+    premios.addEventListener("click", closeNav);
+    navLinks.appendChild(premios);
 
     PARENT_GROUPS.forEach((group) => {
       const items = effectiveMenu.filter(
@@ -87,9 +179,7 @@
       const navA = document.createElement("a");
       navA.href = `#group-${group.id}`;
       navA.textContent = groupLabel;
-      navA.addEventListener("click", () => {
-        document.getElementById("navbar-links").classList.remove("open");
-      });
+      navA.addEventListener("click", closeNav);
       navLinks.appendChild(navA);
 
       // Parent group
@@ -137,26 +227,87 @@
     });
   }
 
+  function appendPriceAndAdd(footer, item) {
+    if (config.showPrices) {
+      const price = document.createElement("div");
+      price.className = "item-price";
+      price.textContent = formatPrice(item.precio);
+      footer.appendChild(price);
+    }
+    if (config.showCart) {
+      const addBtn = document.createElement("button");
+      addBtn.className = "add-btn";
+      addBtn.setAttribute("aria-label", "Agregar al pedido");
+      addBtn.textContent = "+";
+      addBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        addToCart(item);
+      });
+      footer.appendChild(addBtn);
+    }
+  }
+
+  function createDishCard(item) {
+    const el = document.createElement("article");
+    el.className = "dish-card";
+
+    const photo = document.createElement("div");
+    photo.className = "dish-card-photo";
+    const img = document.createElement("img");
+    img.src = item.img_url;
+    img.alt = item.nombre;
+    img.loading = "lazy";
+    img.decoding = "async";
+    photo.appendChild(img);
+    el.appendChild(photo);
+
+    const body = document.createElement("div");
+    body.className = "dish-card-body";
+    const tags = renderTags(item.tags);
+    if (tags) body.appendChild(tags);
+    const name = document.createElement("h3");
+    name.className = "dish-card-name";
+    name.textContent = item.nombre;
+    body.appendChild(name);
+    if (item.descripcion) {
+      const desc = document.createElement("p");
+      desc.className = "dish-card-desc";
+      desc.textContent = item.descripcion;
+      body.appendChild(desc);
+    }
+    const footer = document.createElement("div");
+    footer.className = "item-footer";
+    appendPriceAndAdd(footer, item);
+    body.appendChild(footer);
+    el.appendChild(body);
+    return el;
+  }
+
   function createMenuItem(item) {
     const el = document.createElement("article");
     el.className = "menu-item";
+    el.id = "item-" + item.id;
     el.dataset.id = item.id;
 
-    // Foto (placeholder por ahora)
-    const photo = document.createElement("div");
-    photo.className = "item-photo" + (item.img_url ? "" : " placeholder");
-    if (item.img_url) {
+    const award = awardForItem(item);
+    const photoUrl = item.img_url || (award && award.image) || "";
+    if (photoUrl) {
+      const photo = document.createElement("div");
+      photo.className = "item-photo" + (item.tipo === "VINOS" ? " bottle" : "");
       const img = document.createElement("img");
-      img.src = item.img_url;
+      img.src = photoUrl;
       img.alt = item.nombre;
       img.loading = "lazy";
+      img.decoding = "async";
       photo.appendChild(img);
+      el.appendChild(photo);
     }
-    el.appendChild(photo);
 
-    // Body
     const body = document.createElement("div");
     body.className = "item-body";
+
+    const tags = renderTags(item.tags);
+    if (tags) body.appendChild(tags);
 
     const name = document.createElement("div");
     name.className = "item-name";
@@ -170,30 +321,19 @@
       body.appendChild(desc);
     }
 
+    if (award) {
+      const badge = document.createElement("p");
+      badge.className = "award-badge";
+      badge.appendChild(medalIcon());
+      const label = document.createElement("span");
+      label.textContent = t(award.lineKey);
+      badge.appendChild(label);
+      body.appendChild(badge);
+    }
+
     const footer = document.createElement("div");
     footer.className = "item-footer";
-
-    // Precio (se puede ocultar globalmente desde el admin)
-    if (config.showPrices) {
-      const price = document.createElement("div");
-      price.className = "item-price";
-      price.textContent = formatPrice(item.precio);
-      footer.appendChild(price);
-    }
-
-    // Botón agregar al carrito (solo si el carrito está activo)
-    if (config.showCart) {
-      const addBtn = document.createElement("button");
-      addBtn.className = "add-btn";
-      addBtn.setAttribute("aria-label", "Agregar al pedido");
-      addBtn.textContent = "+";
-      addBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        addToCart(item);
-      });
-      footer.appendChild(addBtn);
-    }
-
+    appendPriceAndAdd(footer, item);
     body.appendChild(footer);
     el.appendChild(body);
 
@@ -257,7 +397,6 @@
     if (items.length === 0) {
       container.innerHTML = `
         <div class="empty-cart">
-          <span>🛒</span>
           <p>${t("emptyCart")}</p>
         </div>`;
       totalEl.textContent = "$0";
@@ -339,6 +478,13 @@
     const nearBottom = window.innerHeight + y >= document.body.offsetHeight - 200;
     if (y > 100 && !nearBottom) scrollBottomBtn.classList.add("visible");
     else scrollBottomBtn.classList.remove("visible");
+
+    const cartBtn = document.getElementById("cart-button");
+    const hero = document.getElementById("inicio");
+    if (cartBtn && hero && config.showCart) {
+      const pastHero = y > hero.offsetHeight - 40;
+      cartBtn.classList.toggle("is-away", !pastHero && getCartCount() === 0);
+    }
   }
 
   // ===== i18n UI =====
@@ -346,6 +492,10 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (key) el.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-alt");
+      if (key) el.alt = t(key);
     });
     // Marcar idioma activo en el switcher
     const current = getLang();
@@ -377,7 +527,7 @@
     // Loader
     setTimeout(() => {
       document.getElementById("loader").classList.add("hidden");
-    }, 800);
+    }, 350);
 
     // Idioma
     document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -406,6 +556,7 @@
     });
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
   }
 
   document.addEventListener("DOMContentLoaded", init);
