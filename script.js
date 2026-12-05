@@ -495,7 +495,10 @@
     });
     document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
       const key = el.getAttribute("data-i18n-alt");
-      if (key) el.alt = t(key);
+      if (!key) return;
+      const value = t(key);
+      if (el.tagName === "IMG") el.alt = value;
+      else el.setAttribute("aria-label", value);
     });
     // Marcar idioma activo en el switcher
     const current = getLang();

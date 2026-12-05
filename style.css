@@ -148,13 +148,21 @@ input, textarea { caret-color: #a53e4c; }
 }
 .navbar-links a:hover { color: var(--accent); }
 
-/* ===== Hero ===== */
-.hero { background: var(--ink); }
-.hero-photo {
-  width: 100%;
-  height: min(58vh, 520px);
-  object-fit: cover;
-  object-position: center 45%;
+/* ===== Hero =====
+   Para cambiar la foto de portada, reemplazá assets/hero.webp
+   o esta variable. El recorte (banner y cielo) se ajusta abajo. */
+.hero {
+  --hero-image: url("assets/hero.webp");
+  background: var(--ink);
+}
+.hero-bg {
+  height: 300px;
+  background-image:
+    linear-gradient(to bottom, rgba(20, 11, 6, 0.22) 0%, rgba(20, 11, 6, 0.06) 32%, rgba(20, 11, 6, 0.14) 58%, rgba(20, 11, 6, 0.58) 100%),
+    var(--hero-image);
+  background-size: cover;
+  background-position: 86% 36%;
+  background-repeat: no-repeat;
 }
 .hero-sheet {
   background: var(--bg);
@@ -192,14 +200,27 @@ input, textarea { caret-color: #a53e4c; }
 }
 .chef-photo {
   order: 2;
-  width: min(100%, 460px);
-  height: 200px;
+  width: min(72vw, 250px);
+  height: auto;
   margin-top: 0.9rem;
-  object-fit: cover;
-  object-position: 64% 18%;
   border-radius: var(--radius);
 }
-.seal-svg { width: 156px; height: 156px; margin-bottom: 0.35rem; }
+.seal-plaque {
+  width: 168px;
+  height: 168px;
+  margin-bottom: 0.45rem;
+  border-radius: 50%;
+  background: #FEF1E4;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  box-shadow: 0 10px 24px rgba(20, 11, 6, 0.14);
+}
+.seal-mark {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .seal-title {
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -684,7 +705,10 @@ input, textarea { caret-color: #a53e4c; }
 .lang-btn.active { background: var(--accent); color: var(--paper); }
 
 @media (min-width: 720px) {
-  .hero-photo { height: min(68vh, 640px); }
+  .hero-bg {
+    height: min(70vh, 640px);
+    background-position: center 34%;
+  }
   .hero-sheet { padding: 2rem 2rem 2.4rem; }
   .seal-block {
     display: grid;
@@ -695,8 +719,8 @@ input, textarea { caret-color: #a53e4c; }
     max-width: 720px;
   }
   .seal-copy { order: 2; align-items: flex-start; }
-  .chef-photo { order: 1; width: 280px; height: 250px; margin-top: 0; }
-  .seal-svg { width: 160px; height: 160px; }
+  .chef-photo { order: 1; width: 250px; margin-top: 0; }
+  .seal-plaque { width: 188px; height: 188px; }
   .seal-title { font-size: 1.85rem; }
   .award {
     display: grid;
