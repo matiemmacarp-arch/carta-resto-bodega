@@ -1,30 +1,17 @@
 /**
  * Panel de administración - Resto de la Bodega
- * Los cambios de precio y visibilidad se guardan en localStorage de este navegador.
- * La carta pública de los clientes no los ve hasta que exista un servidor compartido.
+ * Precios y platos ocultos se guardan en la API y los ven todos los clientes.
+ * La contraseña se comprueba en el servidor (ADMIN_PASSWORD). No está en este archivo.
  */
 
 (function () {
   "use strict";
 
-  const ADMIN_PASSWORD = "bodega2026";
-  const STORAGE_KEY = "bodega_menu_overrides";
+  const PASS_KEY = "bodega_admin_pass";
   const CONFIG_KEY = "bodega_config";
 
-  let overrides = loadOverrides();
+  let overrides = {};
   let config = loadConfig();
-
-  function loadOverrides() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch {
-      return {};
-    }
-  }
-
-  function saveOverrides() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
-  }
 
   function loadConfig() {
     try {
@@ -42,39 +29,45 @@
     localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
   }
 
+  function sessionPassword() {
+    return sessionStorage.getItem(PASS_KEY) || "";
+  }
+
+  async function reloadOverrides() {
+    overrides = await cartaFetchOverrides();
+  }
+
   function getEffectiveMenu() {
     return MENU_DATA.map((item) => {
-      const ov = overrides[item.id] || overrides[String(item.id)] || {};
+      const ov = overrides[String(item.id)] || {};
       return {
         ...item,
-        precio: ov.precio != null ? ov.precio : item.precio,
-        hidden: ov.hidden != null ? ov.hidden : item.hidden,
+        precio: ov.precio != null ? Number(ov.precio) : item.precio,
+        hidden: ov.hidden != null ? Number(ov.hidden) : item.hidden,
       };
     });
   }
 
-  function isLoggedIn() {
-    return sessionStorage.getItem("bodega_admin") === "1";
-  }
-
-  function login(password) {
-    if (password === ADMIN_PASSWORD) {
-      sessionStorage.setItem("bodega_admin", "1");
-      return true;
-    }
-    return false;
+  async function login(password) {
+    await cartaPost({ action: "login", password: password });
+    sessionStorage.setItem(PASS_KEY, password);
   }
 
   function logout() {
-    sessionStorage.removeItem("bodega_admin");
+    sessionStorage.removeItem(PASS_KEY);
     document.getElementById("admin-panel").classList.add("hidden");
     document.getElementById("login-screen").classList.remove("hidden");
     document.getElementById("admin-password").value = "";
   }
 
-  function showPanel() {
+  async function showPanel() {
     document.getElementById("login-screen").classList.add("hidden");
     document.getElementById("admin-panel").classList.remove("hidden");
+    try {
+      await reloadOverrides();
+    } catch {
+      toast("No se pudo leer la carta compartida", true);
+    }
     renderItems();
     loadSettingsUI();
     window.scrollTo(0, 0);
@@ -174,7 +167,7 @@
       .replace(/"/g, "&quot;");
   }
 
-  function onPriceChange(e) {
+  async function onPriceChange(e) {
     const id = e.target.dataset.id;
     const value = parseInt(e.target.value, 10);
     if (isNaN(value) || value < 0) {
@@ -182,21 +175,37 @@
       renderItems();
       return;
     }
+    const prev = overrides[id] ? { ...overrides[id] } : null;
     if (!overrides[id]) overrides[id] = {};
     overrides[id].precio = value;
-    saveOverrides();
-    toast("Precio guardado en este navegador");
+    try {
+      await cartaPost({ password: sessionPassword(), itemId: id, precio: value });
+      toast("Precio actualizado para todos");
+    } catch {
+      if (prev) overrides[id] = prev;
+      else delete overrides[id];
+      renderItems();
+      toast("No se pudo guardar el precio", true);
+    }
   }
 
-  function onToggleVisibility(e) {
+  async function onToggleVisibility(e) {
     const id = e.currentTarget.dataset.id;
     const current = getEffectiveMenu().find((i) => String(i.id) === String(id));
     const newHidden = current.hidden === 1 ? 0 : 1;
+    const prev = overrides[id] ? { ...overrides[id] } : null;
     if (!overrides[id]) overrides[id] = {};
     overrides[id].hidden = newHidden;
-    saveOverrides();
     renderItems();
-    toast(newHidden === 1 ? "Oculto en este navegador" : "Visible en este navegador");
+    try {
+      await cartaPost({ password: sessionPassword(), itemId: id, hidden: newHidden });
+      toast(newHidden === 1 ? "Oculto para todos" : "Visible para todos");
+    } catch {
+      if (prev) overrides[id] = prev;
+      else delete overrides[id];
+      renderItems();
+      toast("No se pudo cambiar la visibilidad", true);
+    }
   }
 
   function loadSettingsUI() {
@@ -213,15 +222,19 @@
     toast("Configuración guardada en este navegador");
   }
 
-  function resetAll() {
-    if (!confirm("¿Restablecer los cambios de este navegador?")) return;
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(CONFIG_KEY);
-    overrides = {};
-    config = loadConfig();
-    renderItems();
-    loadSettingsUI();
-    toast("Restablecido en este navegador");
+  async function resetAll() {
+    if (!confirm("¿Borrar los precios editados y los platos ocultos para todos los clientes?")) return;
+    try {
+      await cartaPost({ password: sessionPassword(), action: "reset" });
+      overrides = {};
+      localStorage.removeItem(CONFIG_KEY);
+      config = loadConfig();
+      renderItems();
+      loadSettingsUI();
+      toast("Carta restablecida para todos");
+    } catch {
+      toast("No se pudo restablecer", true);
+    }
   }
 
   function setupTabs() {
@@ -236,11 +249,16 @@
   }
 
   function init() {
-    document.getElementById("login-form").addEventListener("submit", (e) => {
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const pass = document.getElementById("admin-password").value;
-      if (login(pass)) showPanel();
-      else document.getElementById("login-error").classList.remove("hidden");
+      document.getElementById("login-error").classList.add("hidden");
+      try {
+        await login(pass);
+        await showPanel();
+      } catch {
+        document.getElementById("login-error").classList.remove("hidden");
+      }
     });
 
     document.getElementById("logout-btn").addEventListener("click", logout);
@@ -253,7 +271,11 @@
 
     setupTabs();
 
-    if (isLoggedIn()) showPanel();
+    const saved = sessionPassword();
+    if (!saved) return;
+    cartaPost({ action: "login", password: saved })
+      .then(() => showPanel())
+      .catch(() => sessionStorage.removeItem(PASS_KEY));
   }
 
   document.addEventListener("DOMContentLoaded", init);
