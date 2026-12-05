@@ -1,23 +1,19 @@
 /**
  * Panel de administración - Resto de la Bodega
- * Los cambios se guardan en localStorage y la carta los lee automáticamente.
+ * Los cambios de precio y visibilidad se guardan en localStorage de este navegador.
+ * La carta pública de los clientes no los ve hasta que exista un servidor compartido.
  */
 
 (function () {
   "use strict";
 
-  // ===== Config =====
-  // Cambiá esta contraseña por la que quieras
   const ADMIN_PASSWORD = "bodega2026";
-
   const STORAGE_KEY = "bodega_menu_overrides";
   const CONFIG_KEY = "bodega_config";
 
-  // ===== State =====
-  let overrides = loadOverrides();   // { [id]: { precio?, hidden? } }
+  let overrides = loadOverrides();
   let config = loadConfig();
 
-  // ===== Storage helpers =====
   function loadOverrides() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -46,10 +42,9 @@
     localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
   }
 
-  // ===== Effective menu (base + overrides) =====
   function getEffectiveMenu() {
     return MENU_DATA.map((item) => {
-      const ov = overrides[item.id] || {};
+      const ov = overrides[item.id] || overrides[String(item.id)] || {};
       return {
         ...item,
         precio: ov.precio != null ? ov.precio : item.precio,
@@ -58,7 +53,6 @@
     });
   }
 
-  // ===== Auth =====
   function isLoggedIn() {
     return sessionStorage.getItem("bodega_admin") === "1";
   }
@@ -85,7 +79,6 @@
     loadSettingsUI();
   }
 
-  // ===== Toast =====
   function toast(msg, isError) {
     const el = document.getElementById("toast");
     el.textContent = msg;
@@ -95,7 +88,6 @@
     toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
   }
 
-  // ===== Render items =====
   function renderItems() {
     const list = document.getElementById("items-list");
     const search = (document.getElementById("search-items").value || "").toLowerCase().trim();
@@ -126,7 +118,6 @@
       return;
     }
 
-    // Agrupar visualmente por tipo
     list.innerHTML = "";
     let lastTipo = null;
 
@@ -143,26 +134,26 @@
       const row = document.createElement("div");
       row.className = "admin-item" + (item.hidden === 1 ? " is-hidden" : "");
       row.dataset.id = item.id;
+      const stock = item.hidden === 1 ? " · sin stock" : "";
 
       row.innerHTML = `
         <div class="admin-item-info">
           <div class="admin-item-name">${escapeHtml(item.nombre)}</div>
-          <div class="admin-item-meta">${item.parent_group} · ${item.tipo}</div>
+          <div class="admin-item-meta">${item.parent_group} · ${item.tipo}${stock}</div>
         </div>
         <div class="admin-item-price">
           <span>$</span>
           <input type="number" value="${item.precio}" min="0" step="100" data-id="${item.id}" class="price-input">
         </div>
         <div class="admin-item-actions">
-          <button class="icon-btn toggle-vis ${item.hidden === 1 ? "" : "active"}" data-id="${item.id}" title="${item.hidden === 1 ? "Mostrar" : "Ocultar"}">
-            ${item.hidden === 1 ? "👁️‍🗨️" : "👁️"}
+          <button class="text-btn toggle-vis ${item.hidden === 1 ? "" : "active"}" data-id="${item.id}">
+            ${item.hidden === 1 ? "Mostrar" : "Ocultar"}
           </button>
         </div>
       `;
       list.appendChild(row);
     });
 
-    // Eventos
     list.querySelectorAll(".price-input").forEach((input) => {
       input.addEventListener("change", onPriceChange);
       input.addEventListener("keydown", (e) => {
@@ -193,23 +184,20 @@
     if (!overrides[id]) overrides[id] = {};
     overrides[id].precio = value;
     saveOverrides();
-    toast("Precio actualizado");
+    toast("Precio guardado en este navegador");
   }
 
   function onToggleVisibility(e) {
-    const btn = e.currentTarget;
-    const id = btn.dataset.id;
+    const id = e.currentTarget.dataset.id;
     const current = getEffectiveMenu().find((i) => String(i.id) === String(id));
     const newHidden = current.hidden === 1 ? 0 : 1;
-
     if (!overrides[id]) overrides[id] = {};
     overrides[id].hidden = newHidden;
     saveOverrides();
     renderItems();
-    toast(newHidden === 1 ? "Plato ocultado" : "Plato visible");
+    toast(newHidden === 1 ? "Oculto en este navegador" : "Visible en este navegador");
   }
 
-  // ===== Settings =====
   function loadSettingsUI() {
     document.getElementById("cfg-show-prices").checked = config.showPrices;
     document.getElementById("cfg-show-cart").checked = config.showCart;
@@ -221,23 +209,20 @@
     config.showCart = document.getElementById("cfg-show-cart").checked;
     config.whatsapp = document.getElementById("cfg-whatsapp").value.trim();
     saveConfig();
-    toast("Configuración guardada");
+    toast("Configuración guardada en este navegador");
   }
 
   function resetAll() {
-    if (!confirm("¿Restablecer todos los cambios? Se perderán precios editados, platos ocultos y configuración.")) {
-      return;
-    }
+    if (!confirm("¿Restablecer los cambios de este navegador?")) return;
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(CONFIG_KEY);
     overrides = {};
     config = loadConfig();
     renderItems();
     loadSettingsUI();
-    toast("Todo restablecido");
+    toast("Restablecido en este navegador");
   }
 
-  // ===== Tabs =====
   function setupTabs() {
     document.querySelectorAll(".tab").forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -249,33 +234,25 @@
     });
   }
 
-  // ===== Init =====
   function init() {
-    // Login form
     document.getElementById("login-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const pass = document.getElementById("admin-password").value;
-      if (login(pass)) {
-        showPanel();
-      } else {
-        document.getElementById("login-error").classList.remove("hidden");
-      }
+      if (login(pass)) showPanel();
+      else document.getElementById("login-error").classList.remove("hidden");
     });
 
     document.getElementById("logout-btn").addEventListener("click", logout);
     document.getElementById("save-settings").addEventListener("click", saveSettings);
     document.getElementById("reset-btn").addEventListener("click", resetAll);
 
-    // Filters
     document.getElementById("search-items").addEventListener("input", renderItems);
     document.getElementById("filter-group").addEventListener("change", renderItems);
     document.getElementById("filter-visibility").addEventListener("change", renderItems);
 
     setupTabs();
 
-    if (isLoggedIn()) {
-      showPanel();
-    }
+    if (isLoggedIn()) showPanel();
   }
 
   document.addEventListener("DOMContentLoaded", init);

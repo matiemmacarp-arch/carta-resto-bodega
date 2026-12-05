@@ -16,8 +16,7 @@ python3 -m http.server 8080
 Después entrá a: http://localhost:8080
 
 - Carta: http://localhost:8080
-- Admin: http://localhost:8080/admin.html  
-  Contraseña: `bodega2026`
+- Admin: http://localhost:8080/admin.html
 
 ---
 
@@ -115,14 +114,13 @@ Si tenés un dominio (ej: `restodelabodega.com.ar`):
 
 ## 5. Configuración inicial recomendada
 
-1. Entrá a `/admin.html`
-2. Contraseña: `bodega2026` (cambiala en `admin.js` → `ADMIN_PASSWORD`)
-3. Pestaña **Configuración**:
+1. Entrá a `/admin.html`. La contraseña no está en este archivo: no la copies acá.
+2. Pestaña **Configuración**:
    - Poné el número de WhatsApp real (solo números, con código de país, sin +)
    - Activá/desactivá precios y carrito según quieras
-4. Pestaña **Platos**:
-   - Ocultá los que no quieras mostrar
-   - Ajustá precios si hace falta
+3. Pestaña **Platos**:
+   - **Ocultar** marca un plato como sin stock
+   - **Mostrar** lo vuelve a la carta
 
 ---
 
@@ -131,13 +129,12 @@ Si tenés un dominio (ej: `restodelabodega.com.ar`):
 | Qué querés hacer              | Dónde |
 |-------------------------------|-------|
 | Cambiar precio / ocultar plato | Panel Admin (`/admin.html`) |
-| Agregar plato nuevo permanente | Editar `menu-data.js` y volver a subir |
+| Agregar plato nuevo permanente | Editar `menu-data.js` y volver a publicar |
 | Cambiar WhatsApp              | Admin → Configuración |
 | Subir fotos                   | Carpeta `fotos/` + poner ruta en `img_url` |
-| Cambiar contraseña admin      | `admin.js` → `ADMIN_PASSWORD` |
+| Cambiar la contraseña del panel | En `admin.js`, sin escribirla en este README |
 
-**Importante:** los cambios del panel Admin se guardan en el **navegador** donde los hacés (localStorage).  
-Para que valgan en todos los dispositivos, después de ajustar precios/visibilidad, conviene pasar esos valores definitivos a `menu-data.js` y volver a publicar.
+**Importante:** hoy el panel guarda precios y platos ocultos solo en el navegador donde los hacés. Los clientes no los ven. Para que valgan en todos los teléfonos hace falta un servidor. Los proyectos de Supabase de esta cuenta responden 402 (cuota de egreso del plan gratis agotada) y no hay Blob ni Edge Config en Vercel. Hasta restablecer esa cuota, o definir `ADMIN_PASSWORD` en el proyecto de Vercel y un almacén, la carta pública sale de `menu-data.js`.
 
 ---
 

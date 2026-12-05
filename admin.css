@@ -211,6 +211,12 @@
   display: flex;
   gap: 0.35rem;
 }
+.sync-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 0.9rem;
+  line-height: 1.4;
+}
 .icon-btn {
   width: 36px;
   height: 36px;
@@ -222,6 +228,22 @@
   border: 1px solid var(--border);
   font-size: 1rem;
   transition: background 0.15s, border-color 0.15s;
+}
+.text-btn {
+  height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.text-btn:hover { border-color: var(--accent); }
+.text-btn.active {
+  background: rgba(201,162,39,0.15);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .icon-btn:hover { border-color: var(--accent); }
 .icon-btn.danger:hover {

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  // ===== Overrides del panel admin (localStorage) =====
+  // ===== Overrides del panel admin (este navegador) =====
   const OVERRIDES_KEY = "bodega_menu_overrides";
   const CONFIG_KEY = "bodega_config";
 
@@ -33,10 +33,10 @@
   const overrides = loadOverrides();
   const config = loadConfig();
 
-  // Menú efectivo = datos base + cambios del admin
+  // Menú efectivo = datos base + cambios de este navegador
   function getEffectiveMenu() {
     return MENU_DATA.map((item) => {
-      const ov = overrides[item.id] || {};
+      const ov = overrides[item.id] || overrides[String(item.id)] || {};
       return {
         ...item,
         precio: ov.precio != null ? ov.precio : item.precio,
@@ -116,6 +116,14 @@
         const sectionTitle = document.createElement("h3");
         sectionTitle.className = "section-title";
         sectionTitle.textContent = t(tipo) || tipo;
+        const sectionNote =
+          typeof SECTION_NOTES !== "undefined" ? SECTION_NOTES[tipo] : "";
+        if (sectionNote) {
+          const noteEl = document.createElement("span");
+          noteEl.className = "section-note";
+          noteEl.textContent = " (" + sectionNote + ")";
+          sectionTitle.appendChild(noteEl);
+        }
         sectionEl.appendChild(sectionTitle);
 
         sectionItems.forEach((item) => {
