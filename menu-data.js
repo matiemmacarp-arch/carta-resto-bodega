@@ -37,7 +37,7 @@ const MENU_DATA = [
   // ENSALADAS
   { id: 401, nombre: "César", precio: 25000, descripcion: "Lechuga, pollo, croutons, parmesano", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 404, nombre: "Gohan", precio: 35000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-gohan.webp", hidden: 0, parent_group: "comidas" },
-  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-peras.webp", hidden: 0, parent_group: "comidas" },
+  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "assets/plato-peras-queso-azul.webp", hidden: 0, parent_group: "comidas" },
 
   // PRINCIPALES (con papas fritas o ensalada)
   { id: 421, nombre: "Ojo de bife", precio: 44500, descripcion: "A punto, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
