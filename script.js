@@ -309,10 +309,21 @@
     const tags = renderTags(item.tags);
     if (tags) body.appendChild(tags);
 
+    const nameLine = document.createElement("div");
+    nameLine.className = "item-name-line";
     const name = document.createElement("div");
     name.className = "item-name";
     name.textContent = item.nombre;
-    body.appendChild(name);
+    nameLine.appendChild(name);
+    if (award && award.medal) {
+      const medal = document.createElement("img");
+      medal.className = "item-medal" + (award.medalDisc ? " item-medal-disc" : "");
+      medal.src = award.medal;
+      medal.alt = award.medalAlt ? t(award.medalAlt) : "";
+      medal.decoding = "async";
+      nameLine.appendChild(medal);
+    }
+    body.appendChild(nameLine);
 
     if (item.descripcion) {
       const desc = document.createElement("div");
