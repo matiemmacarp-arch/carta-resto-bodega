@@ -193,28 +193,21 @@ input, textarea { caret-color: #a53e4c; }
   margin: 0 auto 1.35rem;
 }
 .seal-copy {
-  order: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-.chef-photo {
-  order: 2;
-  width: min(72vw, 250px);
-  height: auto;
-  margin-top: 0.9rem;
-  border-radius: var(--radius);
-}
 .seal-plaque {
-  width: 168px;
-  height: 168px;
-  margin-bottom: 0.45rem;
+  width: min(232px, 62vw);
+  height: min(232px, 62vw);
+  margin-bottom: 0.7rem;
   border-radius: 50%;
   background: #FEF1E4;
   display: grid;
   place-items: center;
-  padding: 14px;
-  box-shadow: 0 10px 24px rgba(20, 11, 6, 0.14);
+  padding: 18px;
+  box-shadow: 0 12px 28px rgba(20, 11, 6, 0.12);
+  border: 1px solid rgba(165, 62, 76, 0.28);
 }
 .seal-mark {
   width: 100%;
@@ -711,17 +704,10 @@ input, textarea { caret-color: #a53e4c; }
   }
   .hero-sheet { padding: 2rem 2rem 2.4rem; }
   .seal-block {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    text-align: left;
-    align-items: center;
-    gap: 1.25rem;
-    max-width: 720px;
+    max-width: 560px;
   }
-  .seal-copy { order: 2; align-items: flex-start; }
-  .chef-photo { order: 1; width: 250px; margin-top: 0; }
-  .seal-plaque { width: 188px; height: 188px; }
-  .seal-title { font-size: 1.85rem; }
+  .seal-plaque { width: 280px; height: 280px; }
+  .seal-title { font-size: 2.15rem; }
   .award {
     display: grid;
     grid-template-columns: minmax(200px, 280px) 1fr;
