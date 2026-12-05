@@ -1,8 +1,21 @@
-/* ===== Admin specific styles ===== */
+/* ===== Admin specific styles =====
+   La carta pública usa texto oscuro sobre crema. El panel sigue en negro,
+   así que acá se redefinen los tokens solo para esta página. */
 .admin-body {
   background: #0f0f0f;
   min-height: 100vh;
   padding-top: 0;
+  color-scheme: dark;
+  --bg: #0f0f0f;
+  --bg-card: #1a1a1a;
+  --bg-elevated: #242424;
+  --text: #f5f5f5;
+  --text-muted: #d0d0d0;
+  --border: #4a4a4a;
+  --beige: #6a6a6a;
+  --danger: #ff8a80;
+  --paper: #f5f5f5;
+  color: var(--text);
 }
 
 /* Login */
@@ -118,7 +131,7 @@
   transition: color 0.2s, border-color 0.2s;
 }
 .tab.active {
-  color: var(--accent);
+  color: #f7f7f7;
   border-bottom-color: var(--accent);
 }
 .tab-content {
@@ -140,11 +153,13 @@
   padding: 0.6rem 0.85rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--bg-card);
+  background: var(--bg-elevated);
   color: var(--text);
   font-size: 0.9rem;
   outline: none;
 }
+.search-input::placeholder, .text-input::placeholder { color: #c4c4c4; }
+.filter-select option { background: var(--bg-elevated); color: var(--text); }
 .search-input { flex: 1; min-width: 140px; }
 .search-input:focus, .filter-select:focus, .text-input:focus {
   border-color: var(--accent);
@@ -179,6 +194,7 @@
   font-weight: 500;
   font-size: 0.9rem;
   margin-bottom: 0.15rem;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -197,8 +213,8 @@
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
-  color: var(--accent);
+  background: var(--bg-elevated);
+  color: var(--text);
   font-weight: 600;
   font-size: 0.9rem;
   text-align: right;
@@ -215,7 +231,7 @@
 }
 .sync-note {
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: #ececec;
   margin: 0 0 0.9rem;
   line-height: 1.4;
 }
@@ -237,15 +253,16 @@
   border-radius: 8px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
+  color: var(--text);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
-.text-btn:hover { border-color: var(--accent); }
+.text-btn:hover { border-color: #e7e7e7; }
 .text-btn.active {
-  background: rgba(201,162,39,0.15);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: rgba(165, 62, 76, 0.28);
+  border-color: #e7a3ad;
+  color: #fff;
 }
 .icon-btn:hover { border-color: var(--accent); }
 .icon-btn.danger:hover {
@@ -270,6 +287,7 @@
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 1rem;
+  color: var(--text);
 }
 .switch-row {
   display: flex;
