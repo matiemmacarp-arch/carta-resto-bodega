@@ -150,18 +150,18 @@ input, textarea { caret-color: #a53e4c; }
 
 /* ===== Hero =====
    Para cambiar la foto de portada, reemplazá assets/hero.webp
-   o esta variable. El recorte (banner y cielo) se ajusta abajo. */
+   o esta variable. El marco es 3:2, igual que el archivo, así no recorta gente. */
 .hero {
   --hero-image: url("assets/hero.webp");
   background: var(--ink);
 }
 .hero-bg {
-  height: 300px;
+  aspect-ratio: 3 / 2;
   background-image:
-    linear-gradient(to bottom, rgba(20, 11, 6, 0.22) 0%, rgba(20, 11, 6, 0.06) 32%, rgba(20, 11, 6, 0.14) 58%, rgba(20, 11, 6, 0.58) 100%),
+    linear-gradient(to bottom, rgba(20, 11, 6, 0.18) 0%, rgba(20, 11, 6, 0.05) 36%, rgba(20, 11, 6, 0.12) 62%, rgba(20, 11, 6, 0.45) 100%),
     var(--hero-image);
   background-size: cover;
-  background-position: 86% 36%;
+  background-position: center center;
   background-repeat: no-repeat;
 }
 .hero-sheet {
@@ -369,19 +369,17 @@ input, textarea { caret-color: #a53e4c; }
 
 .lugar-row {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 78%;
-  gap: 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 0.75rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
   margin-top: 0.85rem;
 }
-.lugar-row figure { scroll-snap-align: start; min-width: 0; }
+.lugar-row figure { min-width: 0; }
 .lugar-row img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: center;
   border-radius: var(--radius);
   background: var(--beige);
 }
@@ -698,10 +696,6 @@ input, textarea { caret-color: #a53e4c; }
 .lang-btn.active { background: var(--accent); color: var(--paper); }
 
 @media (min-width: 720px) {
-  .hero-bg {
-    height: min(70vh, 640px);
-    background-position: center 34%;
-  }
   .hero-sheet { padding: 2rem 2rem 2.4rem; }
   .seal-block {
     max-width: 560px;
@@ -716,13 +710,7 @@ input, textarea { caret-color: #a53e4c; }
   }
   .award-body { padding-top: 0; }
   .dish-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .lugar-row {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-columns: auto;
-    overflow: visible;
-  }
-  .lugar-row img { aspect-ratio: 4 / 5; }
+  .lugar-row { grid-template-columns: 1fr 1fr; }
   .modal { align-items: center; }
   .modal-content { border-radius: 12px; max-height: 80vh; }
   .menu-item { padding: 0.95rem 0; }
