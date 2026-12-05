@@ -201,13 +201,12 @@ input, textarea { caret-color: #a53e4c; }
   width: min(232px, 62vw);
   height: min(232px, 62vw);
   margin-bottom: 0.7rem;
-  border-radius: 50%;
-  background: #FEF1E4;
   display: grid;
   place-items: center;
   padding: 18px;
-  box-shadow: 0 12px 28px rgba(20, 11, 6, 0.12);
-  border: 1px solid rgba(165, 62, 76, 0.28);
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
 .seal-mark {
   width: 100%;
