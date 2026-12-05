@@ -716,6 +716,14 @@ input, textarea { caret-color: #a53e4c; }
 .footer .tagline { margin-bottom: 0.8rem; }
 .footer-phrase { font-size: 0.8rem; margin-bottom: 0.3rem; }
 .footer-copy { font-size: 0.78rem; }
+.footer-credit {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.footer-credit a { color: var(--accent); font-weight: 600; }
+.footer-credit a:hover { color: var(--accent-hover); }
 .footer-admin { margin-top: 0.8rem; }
 .footer-admin a { color: var(--text-muted); font-size: 0.7rem; opacity: 0.7; }
 

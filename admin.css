@@ -1,20 +1,12 @@
 /* ===== Admin specific styles =====
-   La carta pública usa texto oscuro sobre crema. El panel sigue en negro,
-   así que acá se redefinen los tokens solo para esta página. */
+   Misma paleta que la carta: crema, texto oscuro, rojo de acento,
+   Cormorant para los títulos e Inter para el resto. */
 .admin-body {
-  background: #0f0f0f;
+  background: var(--bg);
   min-height: 100vh;
   padding-top: 0;
-  color-scheme: dark;
-  --bg: #0f0f0f;
-  --bg-card: #1a1a1a;
-  --bg-elevated: #242424;
-  --text: #f5f5f5;
-  --text-muted: #d0d0d0;
-  --border: #4a4a4a;
-  --beige: #6a6a6a;
-  --danger: #ff8a80;
-  --paper: #f5f5f5;
+  color-scheme: light;
+  --danger: #9b2330;
   color: var(--text);
 }
 
@@ -29,7 +21,7 @@
 .login-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius);
   padding: 2rem 1.75rem;
   width: 100%;
   max-width: 360px;
@@ -37,8 +29,12 @@
 }
 .login-logo { font-size: 2.5rem; margin-bottom: 0.75rem; }
 .login-card h1 {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
   margin-bottom: 0.25rem;
 }
 .login-sub {
@@ -51,12 +47,13 @@
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--bg-card);
+  background: #fff;
   color: var(--text);
   font-size: 1rem;
   margin-bottom: 0.85rem;
   outline: none;
 }
+.admin-body input::placeholder { color: var(--text-muted); opacity: 1; }
 .login-card input:focus { border-color: var(--accent); }
 .btn-full { width: 100%; }
 .login-error {
@@ -95,6 +92,18 @@
   gap: 0.65rem;
 }
 .admin-logo { font-size: 1.4rem; }
+.admin-header strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+}
+.admin-header .btn-outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .admin-sub {
   display: block;
   font-size: 0.75rem;
@@ -131,7 +140,7 @@
   transition: color 0.2s, border-color 0.2s;
 }
 .tab.active {
-  color: #f7f7f7;
+  color: var(--accent);
   border-bottom-color: var(--accent);
 }
 .tab-content {
@@ -153,13 +162,12 @@
   padding: 0.6rem 0.85rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
+  background: #fff;
   color: var(--text);
   font-size: 0.9rem;
   outline: none;
 }
-.search-input::placeholder, .text-input::placeholder { color: #c4c4c4; }
-.filter-select option { background: var(--bg-elevated); color: var(--text); }
+.filter-select option { background: #fff; color: var(--text); }
 .search-input { flex: 1; min-width: 140px; }
 .search-input:focus, .filter-select:focus, .text-input:focus {
   border-color: var(--accent);
@@ -177,7 +185,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  background: var(--bg-card);
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition: opacity 0.2s;
@@ -213,7 +221,7 @@
   padding: 0.4rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--bg-elevated);
+  background: #fff;
   color: var(--text);
   font-weight: 600;
   font-size: 0.9rem;
@@ -231,7 +239,7 @@
 }
 .sync-note {
   font-size: 0.85rem;
-  color: #ececec;
+  color: var(--text-muted);
   margin: 0 0 0.9rem;
   line-height: 1.4;
 }
@@ -258,11 +266,11 @@
   font-weight: 600;
   letter-spacing: 0.03em;
 }
-.text-btn:hover { border-color: #e7e7e7; }
+.text-btn:hover { border-color: var(--accent); }
 .text-btn.active {
-  background: rgba(165, 62, 76, 0.28);
-  border-color: #e7a3ad;
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
 }
 .icon-btn:hover { border-color: var(--accent); }
 .icon-btn.danger:hover {
@@ -277,15 +285,18 @@
 
 /* Settings */
 .settings-card {
-  background: var(--bg-card);
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.25rem;
   margin-bottom: 1rem;
 }
 .settings-card h2 {
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   margin-bottom: 1rem;
   color: var(--text);
 }
@@ -380,8 +391,8 @@
   bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
-  background: #1a3a1a;
-  color: #8f8;
+  background: var(--ink);
+  color: var(--paper);
   padding: 0.75rem 1.25rem;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -396,8 +407,8 @@
   transform: translateX(-50%) translateY(10px);
 }
 .toast.error {
-  background: #3a1a1a;
-  color: #f88;
+  background: var(--danger);
+  color: #fff;
 }
 
 .empty-list {
