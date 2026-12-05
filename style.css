@@ -289,13 +289,30 @@ input, textarea { caret-color: #a53e4c; }
 }
 
 .award-list { display: flex; flex-direction: column; gap: 1.5rem; }
-.award img {
+.award-photo {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ink);
+}
+.award-bottle {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
   object-position: center 42%;
-  border-radius: var(--radius);
-  background: var(--ink);
+}
+.award-medal {
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  height: 120px;
+  width: auto;
+  filter: drop-shadow(0 6px 10px rgba(20, 11, 6, 0.4));
+  pointer-events: none;
+}
+.award-medal.award-medal-disc {
+  height: auto;
+  width: 84px;
 }
 .award-body { padding-top: 0.75rem; }
 .award h3 {
@@ -447,11 +464,22 @@ input, textarea { caret-color: #a53e4c; }
   flex-direction: column;
   justify-content: center;
 }
+.item-name-line {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
 .item-name {
   font-weight: 500;
   font-size: 1rem;
   line-height: 1.25;
 }
+.item-medal {
+  height: 58px;
+  width: auto;
+  flex: 0 0 auto;
+}
+.item-medal-disc { height: 46px; }
 .item-tags {
   display: flex;
   flex-wrap: wrap;
@@ -707,6 +735,8 @@ input, textarea { caret-color: #a53e4c; }
     gap: 1.25rem;
     align-items: center;
   }
+  .award-medal { height: 104px; }
+  .award-medal.award-medal-disc { height: auto; width: 72px; }
   .award-body { padding-top: 0; }
   .dish-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .lugar-row { grid-template-columns: repeat(6, 1fr); }

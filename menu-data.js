@@ -119,17 +119,23 @@ const SECTION_NOTES = {
 
 // Premios de la bodega. No agregan platos ni cambian precios.
 // menuId enlaza la medalla en la carta. match solo reconoce un Cabernet Franc Reserva si ya existe.
+// Para cambiar un dibujo, reemplazá el archivo de medal (un solo path por premio).
 const WINE_AWARDS = [
   {
     id: "guarda14",
     menuId: 508,
     lineKey: "awardGuarda",
+    medal: "assets/medalla-gran-corte.webp",
+    medalAlt: "medalGuardaAlt",
   },
   {
     id: "gilbert",
     match: "cabernet-franc-reserva",
     lineKey: "awardGilbert",
     image: "assets/vino-cabernet-franc.webp",
+    medal: "assets/medalla-gilbert.webp",
+    medalAlt: "medalGilbertAlt",
+    medalDisc: true,
   },
 ];
 
