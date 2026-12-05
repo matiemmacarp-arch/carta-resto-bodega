@@ -174,23 +174,27 @@
       );
       if (items.length === 0) return;
 
-      // Nav link (traducido)
+      // Nav link (traducido). Comidas no se muestra: Ver carta ya abre esa zona.
       const groupLabel = t(group.id) || group.title;
-      const navA = document.createElement("a");
-      navA.href = `#group-${group.id}`;
-      navA.textContent = groupLabel;
-      navA.addEventListener("click", closeNav);
-      navLinks.appendChild(navA);
+      if (group.id !== "comidas") {
+        const navA = document.createElement("a");
+        navA.href = `#group-${group.id}`;
+        navA.textContent = groupLabel;
+        navA.addEventListener("click", closeNav);
+        navLinks.appendChild(navA);
+      }
 
       // Parent group
       const groupEl = document.createElement("section");
       groupEl.className = "parent-group";
       groupEl.id = `group-${group.id}`;
 
-      const title = document.createElement("h2");
-      title.className = "parent-group-title";
-      title.textContent = groupLabel;
-      groupEl.appendChild(title);
+      if (group.id !== "comidas") {
+        const title = document.createElement("h2");
+        title.className = "parent-group-title";
+        title.textContent = groupLabel;
+        groupEl.appendChild(title);
+      }
 
       // Agrupar por tipo (sección)
       const sections = {};
