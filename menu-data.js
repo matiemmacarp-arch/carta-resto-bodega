@@ -33,6 +33,8 @@ const MENU_DATA = [
   { id: 381, nombre: "Dupla de langostinos rebozados", precio: 37000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 365, nombre: "Arrollado de pollo", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 366, nombre: "Arrollado de carne", precio: 20000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // ENSALADAS
   { id: 401, nombre: "César", precio: 25000, descripcion: "Lechuga, pollo, croutons, parmesano", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
