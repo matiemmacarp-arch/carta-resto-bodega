@@ -218,6 +218,10 @@ const MENU_I18N = {
 
 function menuField(item, field) {
   if (!item) return "";
+  const edited =
+    (field === "nombre" && item.nombreFromAdmin) ||
+    (field === "descripcion" && item.descripcionFromAdmin);
+  if (edited || item.extra) return item[field] || "";
   const lang = typeof getLang === "function" ? getLang() : "es";
   if (lang !== "es" && typeof MENU_I18N !== "undefined") {
     const row = MENU_I18N[lang] && MENU_I18N[lang][item.id];
