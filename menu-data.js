@@ -29,31 +29,31 @@ const SHOW_CART   = true;   // false = oculta el botón de pedido / carrito
 const MENU_DATA = [
   // ========== COMIDAS ==========
   // ENTRADAS
-  { id: 363, nombre: "Vitel toné", precio: 25000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 381, nombre: "Dupla de langostinos", precio: 35000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 363, nombre: "Vitel toné", precio: 25000, descripcion: "Peceto en finas láminas con una suave salsa de lomito de atún", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 381, nombre: "Langostinos", precio: 35000, descripcion: "Porción de langostinos apanados y fritos, con alioli cítrico", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 365, nombre: "Arrollado de pollo", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 366, nombre: "Arrollado de carne", precio: 20000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 367, nombre: "Tortilla de papas", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "Lengua tierna con vinagreta de morrón, cebolla y perejil", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 365, nombre: "Arrollado de pollo", precio: 15000, descripcion: "Pollo arrollado relleno de jamón, queso y morrón", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 366, nombre: "Arrollado de carne", precio: 20000, descripcion: "Matambre arrollado relleno de huevo, morrón y zanahoria", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 367, nombre: "Tortilla de papas", precio: 15000, descripcion: "Tortilla casera de papas y huevo, jugosa", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // ENSALADAS
   { id: 401, nombre: "César", precio: 25000, descripcion: "Lechuga, pollo, croutons, parmesano", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 404, nombre: "Gohan", precio: 35000, descripcion: "", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 404, nombre: "Gohan", precio: 35000, descripcion: "Arroz, salmón, langostinos, palta, queso Finlandia, frutillas y frutos secos tostados", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 405, nombre: "Peras y queso azul", precio: 25000, descripcion: "Hojas verdes, peras, queso azul y nueces", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // PRINCIPALES (con papas fritas o ensalada)
   { id: 421, nombre: "Ojo de bife", precio: 44500, descripcion: "A punto, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 436, nombre: "Arrollado de pollo", precio: 25000, descripcion: "", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 437, nombre: "Arrollado de carne", precio: 35000, descripcion: "", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 425, nombre: "Trucha", precio: 45000, descripcion: "Al limón o manteca", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 438, nombre: "Milanesa", precio: 30000, descripcion: "", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 439, nombre: "Lomo completo", precio: 44000, descripcion: "", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 436, nombre: "Arrollado de pollo", precio: 25000, descripcion: "Pollo arrollado relleno de jamón, queso y morrón. Con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 437, nombre: "Arrollado de carne", precio: 35000, descripcion: "Matambre arrollado relleno de huevo, morrón y zanahoria. Con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 425, nombre: "Trucha", precio: 45000, descripcion: "Al limón o manteca, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 438, nombre: "Milanesa", precio: 30000, descripcion: "Milanesa de carne, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 439, nombre: "Lomo completo", precio: 44000, descripcion: "Con jamón, queso y huevo, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // POSTRES
-  { id: 467, nombre: "Cheesecake", precio: 13000, descripcion: "", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 467, nombre: "Cheesecake", precio: 13000, descripcion: "Torta de queso con coulis de frutos rojos", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 461, nombre: "Flan (porción grande para compartir)", precio: 18000, descripcion: "Con dulce de leche o crema", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas", tags: ["para-compartir"] },
-  { id: 462, nombre: "Ensalada de fruta con americana", precio: 15000, descripcion: "", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 462, nombre: "Ensalada de fruta con americana", precio: 15000, descripcion: "Fruta fresca de estación con helado de crema americana", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // ========== BEBIDAS ==========
   // VINOS
