@@ -39,6 +39,7 @@
   const config = loadConfig();
 
   function getEffectiveMenu() {
+    if (typeof cartaApplyMenu === "function") return cartaApplyMenu(MENU_DATA, remoteOverrides);
     return MENU_DATA.map((item) => {
       const ov = remoteOverrides[String(item.id)] || {};
       return {
@@ -415,10 +416,7 @@
   }
 
   function cartName(item) {
-    const source =
-      typeof MENU_DATA !== "undefined"
-        ? MENU_DATA.find((row) => String(row.id) === String(item.id))
-        : null;
+    const source = getEffectiveMenu().find((row) => String(row.id) === String(item.id));
     return menuField(source || item, "nombre") || item.nombre || "";
   }
 
