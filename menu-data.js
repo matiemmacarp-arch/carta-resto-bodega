@@ -30,7 +30,7 @@ const MENU_DATA = [
   // ========== COMIDAS ==========
   // ENTRADAS
   { id: 363, nombre: "Vitel toné", precio: 25000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
-  { id: 381, nombre: "Dupla de langostinos rebozados", precio: 37000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 381, nombre: "Dupla de langostinos", precio: 35000, descripcion: "Prawns", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 380, nombre: "Rabas", precio: 37000, descripcion: "Calamares rebozados", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 365, nombre: "Arrollado de pollo", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },

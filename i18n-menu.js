@@ -6,7 +6,7 @@
 const MENU_I18N = {
   en: {
     363: { nombre: "Vitel toné (veal in tuna sauce)" },
-    381: { nombre: "Breaded prawns, two pieces", descripcion: "Prawns" },
+    381: { nombre: "Prawns, two pieces", descripcion: "Prawns" },
     380: { nombre: "Rabas (fried squid rings)", descripcion: "Breaded squid" },
     364: { nombre: "Lengua a la vinagreta (beef tongue in vinaigrette)" },
     365: { nombre: "Chicken roulade" },
@@ -76,7 +76,7 @@ const MENU_I18N = {
   },
   pt: {
     363: { nombre: "Vitel toné (vitela ao molho de atum)" },
-    381: { nombre: "Dupla de camarões empanados", descripcion: "Camarões" },
+    381: { nombre: "Dupla de camarões", descripcion: "Camarões" },
     380: { nombre: "Rabas (anéis de lula fritos)", descripcion: "Lula empanada" },
     364: { nombre: "Língua ao vinagrete" },
     365: { nombre: "Rolo de frango recheado" },
@@ -146,7 +146,7 @@ const MENU_I18N = {
   },
   fr: {
     363: { nombre: "Vitel toné (veau, sauce au thon)" },
-    381: { nombre: "Crevettes panées, deux pièces", descripcion: "Crevettes" },
+    381: { nombre: "Crevettes, deux pièces", descripcion: "Crevettes" },
     380: { nombre: "Rabas (anneaux de calmar frits)", descripcion: "Calmar pané" },
     364: { nombre: "Langue à la vinaigrette" },
     365: { nombre: "Roulé de poulet" },
