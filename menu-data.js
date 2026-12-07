@@ -35,6 +35,7 @@ const MENU_DATA = [
   { id: 364, nombre: "Lengua a la vinagreta", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 365, nombre: "Arrollado de pollo", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 366, nombre: "Arrollado de carne", precio: 20000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 367, nombre: "Tortilla de papas", precio: 15000, descripcion: "", tipo: "ENTRADAS", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // ENSALADAS
   { id: 401, nombre: "César", precio: 25000, descripcion: "Lechuga, pollo, croutons, parmesano", tipo: "ENSALADAS", img_url: "", hidden: 0, parent_group: "comidas" },
@@ -52,6 +53,7 @@ const MENU_DATA = [
   // POSTRES
   { id: 467, nombre: "Cheesecake", precio: 13000, descripcion: "", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 461, nombre: "Flan (porción grande para compartir)", precio: 18000, descripcion: "Con dulce de leche o crema", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas", tags: ["para-compartir"] },
+  { id: 462, nombre: "Ensalada de fruta con americana", precio: 15000, descripcion: "", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
 
   // ========== BEBIDAS ==========
   // VINOS
