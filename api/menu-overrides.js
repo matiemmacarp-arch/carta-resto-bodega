@@ -11,6 +11,7 @@ const SECTION_GROUP = {
   ENTRADAS: "comidas",
   ENSALADAS: "comidas",
   PRINCIPALES: "comidas",
+  SUSHI: "comidas",
   POSTRES: "comidas",
   VINOS: "bebidas",
   TRAGOS: "bebidas",
