@@ -50,6 +50,12 @@ const MENU_DATA = [
   { id: 438, nombre: "Milanesa", precio: 30000, descripcion: "Milanesa de carne, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 439, nombre: "Lomo completo", precio: 44000, descripcion: "Con jamón, queso y huevo, con guarnición", tipo: "PRINCIPALES", img_url: "", hidden: 0, parent_group: "comidas" },
 
+  // SUSHI
+  { id: 468, nombre: "Mango Fusión", precio: 7500, descripcion: "Langostinos, mango, queso crema y arroz, envuelto en alga. 8 piezas", tipo: "SUSHI", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 469, nombre: "Pankestein", precio: 13500, descripcion: "Langostino rebozado, queso Finlandia con verdeo y arroz, envuelto en alga y empanado en panko. 8 piezas", tipo: "SUSHI", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 470, nombre: "Buenos Aires", precio: 12500, descripcion: "Salmón, langostinos, palta, queso Finlandia y arroz, con cobertura de salmón. 8 piezas", tipo: "SUSHI", img_url: "", hidden: 0, parent_group: "comidas" },
+  { id: 471, nombre: "Tamago Roll", precio: 13500, descripcion: "Salmón, queso Finlandia y verdeo, envuelto en tamago (omelette japonés). 8 piezas", tipo: "SUSHI", img_url: "", hidden: 0, parent_group: "comidas" },
+
   // POSTRES
   { id: 467, nombre: "Cheesecake", precio: 13000, descripcion: "Torta de queso con coulis de frutos rojos", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas" },
   { id: 461, nombre: "Flan (porción grande para compartir)", precio: 18000, descripcion: "Con dulce de leche o crema", tipo: "POSTRES", img_url: "", hidden: 0, parent_group: "comidas", tags: ["para-compartir"] },
