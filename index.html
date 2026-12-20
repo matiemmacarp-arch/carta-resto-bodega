@@ -78,6 +78,11 @@
         </div>
       </div>
 
+      <div class="hero-links hero-links-flyer" id="flyer-hero" hidden>
+        <button type="button" class="hero-btn hero-btn-solid" id="flyer-open">
+          <span data-i18n="sundayMenu">Menú del domingo</span>
+        </button>
+      </div>
       <div class="hero-links">
         <a class="hero-btn" href="#premiados">
           <span data-i18n="awardedTitle">Vinos premiados</span>
@@ -186,6 +191,30 @@
 
   <button id="scroll-top" class="scroll-btn top" aria-label="Subir">↑</button>
   <button id="scroll-bottom" class="scroll-btn bottom" aria-label="Bajar">↓</button>
+
+  <div id="flyer-modal" class="flyer-modal" hidden>
+    <div class="flyer-dialog" role="dialog" aria-modal="true" aria-labelledby="flyer-title">
+      <h2 id="flyer-title" class="visually-hidden" data-i18n="sundayMenu">Menú del domingo</h2>
+      <button type="button" class="flyer-close" id="flyer-close" aria-label="Cerrar" data-i18n-alt="closeFlyer">&times;</button>
+      <div class="flyer-scroll">
+        <picture>
+          <source srcset="assets/menu-domingo-2026-12-20.webp" type="image/webp">
+          <img
+            class="flyer-image"
+            src="assets/menu-domingo-2026-12-20.jpg"
+            alt="Menú del domingo, 20 de diciembre. Entradas, principales, guarniciones, postres y Sauvignon Blanc."
+            data-i18n-alt="sundayFlyerAlt"
+            width="864"
+            height="1152"
+            decoding="async"
+          >
+        </picture>
+      </div>
+      <button type="button" class="hero-btn hero-btn-solid flyer-cta" id="flyer-carta">
+        <span data-i18n="viewFullMenu">Ver carta completa</span>
+      </button>
+    </div>
+  </div>
 
   <div id="cart-modal" class="modal hidden">
     <div class="modal-content cart-modal-content">

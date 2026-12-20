@@ -518,6 +518,114 @@
     }
   }
 
+  // ===== Menú del domingo (solo 2026-12-20, hora de Argentina) =====
+  const FLYER_DATE = "2026-12-20";
+  const AR_TZ = "America/Argentina/Buenos_Aires";
+  let flyerLastFocus = null;
+
+  function argentinaDateISO(now) {
+    const date = now || new Date();
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: AR_TZ,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(date);
+    } catch {
+      // Argentina stays on UTC-3 all year.
+      const ar = new Date(date.getTime() - 3 * 60 * 60 * 1000);
+      const y = ar.getUTCFullYear();
+      const m = String(ar.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(ar.getUTCDate()).padStart(2, "0");
+      return y + "-" + m + "-" + d;
+    }
+  }
+
+  function flyerQueryOverride() {
+    try {
+      return new URLSearchParams(window.location.search).get("flyer");
+    } catch {
+      return null;
+    }
+  }
+
+  function isSundayFlyerActive() {
+    const override = flyerQueryOverride();
+    if (override === "1") return true;
+    if (override === "0") return false;
+    return argentinaDateISO() === FLYER_DATE;
+  }
+
+  function flyerEls() {
+    return {
+      hero: document.getElementById("flyer-hero"),
+      modal: document.getElementById("flyer-modal"),
+      openBtn: document.getElementById("flyer-open"),
+      closeBtn: document.getElementById("flyer-close"),
+      cartaBtn: document.getElementById("flyer-carta"),
+    };
+  }
+
+  function removeSundayFlyer() {
+    const { hero, modal } = flyerEls();
+    if (hero) hero.remove();
+    if (modal) modal.remove();
+    document.body.classList.remove("flyer-open");
+  }
+
+  function openSundayFlyer() {
+    const { modal, closeBtn } = flyerEls();
+    if (!modal) return;
+    flyerLastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("flyer-open");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeSundayFlyer() {
+    const { modal, openBtn } = flyerEls();
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("flyer-open");
+    const restore = flyerLastFocus && document.contains(flyerLastFocus) ? flyerLastFocus : openBtn;
+    if (restore && typeof restore.focus === "function") restore.focus();
+  }
+
+  function setupSundayFlyer(autoOpen) {
+    if (!isSundayFlyerActive()) {
+      removeSundayFlyer();
+      return;
+    }
+
+    const { hero, modal, openBtn, closeBtn, cartaBtn } = flyerEls();
+    if (!hero || !modal) return;
+
+    hero.hidden = false;
+    modal.hidden = true;
+
+    if (openBtn) openBtn.addEventListener("click", openSundayFlyer);
+    if (closeBtn) closeBtn.addEventListener("click", closeSundayFlyer);
+    if (cartaBtn) {
+      cartaBtn.addEventListener("click", () => {
+        closeSundayFlyer();
+        const menu = document.getElementById("menu");
+        if (menu) menu.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeSundayFlyer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && !modal.hidden) {
+        e.preventDefault();
+        closeSundayFlyer();
+      }
+    });
+
+    if (autoOpen) openSundayFlyer();
+  }
+
   // ===== i18n UI =====
   function applyStaticI18n() {
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -561,9 +669,14 @@
       if (cartBtn) cartBtn.style.display = "none";
     }
 
+    setupSundayFlyer(false);
+
     // Loader
     setTimeout(() => {
       document.getElementById("loader").classList.add("hidden");
+      if (isSundayFlyerActive()) {
+        setTimeout(openSundayFlyer, 420);
+      }
     }, 350);
 
     // Idioma
